@@ -83,15 +83,19 @@ Methods       DMAIC · Lean Six Sigma · Kaizen · A/B testing
 ```
 
 ---
-
 ## Selected work
 
-| Project | What it does |
-|---|---|
-| [Seq2Feature](https://github.com/NG-sama/Seq2Feature/) | Bioinformatics ML pipeline — ETL from genetic sequences to ML-ready features using Pandas, NumPy, BioPython |
-| Nucleus Segmentation | Computer vision pipeline for histological image analysis |
-| AI-based projects | Ongoing |
+What I built, and what each one taught me.
 
+| Year | Project | What it does | What I learned |
+|---|---|---|---|
+| 2026 | [Magpie MCP](https://github.com/NG-sama/magpie-mcp) · [demo](https://ng-sama.github.io/magpie-mcp/demo/) | An MCP server that routes a design brief to the right styles, palettes, rules and skills, with an eval set and recorded agent runs | Agents, MCP and giving agents taste |
+| 2026 | Private experiments | Clinical trial visit scheduling, a sandboxed agent that drafts bug fixes for human review, AI reviewers that judge web pages for taste, a secure MCP gateway for a trading API, and OCR pipelines for documents | Human-in-the-loop agent design, testing agents end to end, and building safely around real data |
+| 2025 | [CIHI Knee & Hip Wait Times](https://github.com/NG-sama/CIHI_Knee_Hip_wait) | Compares Canadian knee and hip surgery wait times with provincial health spending, using CIHI public data and a Streamlit app | Public health data analysis and deploying a Streamlit app |
+| 2025 | Private experiments | LLM classification of personal finance data using embeddings and vector search, plus small automation tools for friends and community events | Embeddings and LLMs on messy real-world data, and shipping tools people actually use |
+| 2024 | Nucleus Segmentation | Annotates nuclei in H&E-stained histology images, using Detectron2 and YOLOv8 | YOLO and image segmentation for ML |
+| 2024 | [Seq2Feature](https://github.com/NG-sama/Seq2Feature/) | Turns genetic sequences into ML-ready features, using Pandas, NumPy and BioPython | Web scraping and biotech data engineering |
+| 2024 | [Buildspace Bodhi](https://github.com/NG-sama/Buildspace_Bodhi) | AI content generator from my buildspace days, built with Streamlit, LangChain, GPT-4 and Mistral | RAG and LLM apps, and shipping in public |
 ---
 
 ## Publication
@@ -102,25 +106,28 @@ Methods       DMAIC · Lean Six Sigma · Kaizen · A/B testing
 > **Precision and Genomic Medicine** · UCSF · 2020
 
 ---
-
 ## What I'm building toward
 
-The gap I keep running into: banks and fintechs have the models. They don't have the infrastructure to get those models into production in a way that survives a regulatory audit, a change freeze, and a 3am incident simultaneously. That gap — between AI capability and AI deployment in regulated environments — is what I'm focused on closing.
+Models are no longer the hard part. The hard part is deciding where an agent should act on its own and where a person has to stay in the loop, then building that into the product so it holds up under real data, real users and real audits.
 
-__Long-term__: I want to work at the intersection of **credit risk infrastructure**, **agentic AI deployment**, and **healthcare data systems** — the three sectors where the cost of getting AI wrong is high enough that human-in-the-loop engineering will always matter.
+As agents take on more of the work, people become the bottleneck. I don't think the answer is to take people out. It's to design better decision points: agents prepare, show their reasoning, and say what they couldn't check, and a person approves anything that matters. That's how I build my own tools today, from MCP servers with guardrails and review steps to experiments in giving agents taste.
+
+I care just as much about how a product feels. Safe isn't enough if nobody wants to use it. I love building products with taste, where the defaults are thoughtful, the details are right, and the thing actually changes how someone works. The products I admire most are opinionated and simple, and they still make a real difference for the people who use them. That's the bar I hold my own work to.
+
+**Long-term:** Building safe, human-in-the-loop AI products where the cost of getting it wrong is high, in finance, healthcare and the tools developers use every day. The best ones will feel fast because the agent does the legwork, and trustworthy because a person still makes the call.
 
 ---
 
 ## Connect
 
-I'm most interested in conversations with people working on *production AI deployment*, *credit infrastructure*, or *clinical data systems*, especially where the real challenge is making it hold up in a regulated environment. If that's you, I'd like to hear what you're building.
+I'm most interested in conversations with people building *safe, human-in-the-loop AI*, *agent tooling with taste*, or *AI products in finance and healthcare*, especially where the hard part is making it useful and trustworthy at the same time. If that's you, I'd like to hear what you're building.
 
 I'm usually deep in a few projects at once, so I can be slow to reply. If you don't hear back right away, I haven't ignored you. A line or two on what you're working on and what you'd like to talk through makes it easier for me to respond properly.
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Nikhil_Gnanavel-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nikhil-gnanavel)
+[Website](https://ng-sama.github.io/) · [LinkedIn](https://www.linkedin.com/in/nikhil-gnanavel) · [Substack](https://nikhilgnanavel.substack.com/) · [Medium](https://medium.com/@nikhil_gnanavel) · [X](https://x.com/_the_real_ng_) · [Luma](https://luma.com/user/usr-jOJp8i8NUydAfFB)
 
 ---
 
 <div align="center">
-<sub>Toronto · Building in public where I can · <code>last updated Nov 2026</code></sub>
+<sub>Toronto · Building in public where I can · <code>last updated Dec 2026</code></sub>
 </div>
