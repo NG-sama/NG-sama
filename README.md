@@ -82,6 +82,20 @@ Tools for genomic and public health data, built on a biotech degree, a molecular
 
 ---
 
+## What I built, and what each one taught me
+
+| Year | Project | What I learned |
+|---|---|---|
+| 2026 | [Magpie MCP](https://github.com/NG-sama/magpie-mcp) | Agents, MCP and giving agents taste |
+| 2026 | **Private experiments:** clinical trial visit scheduling, a sandboxed agent that drafts bug fixes for human review, AI reviewers that judge web pages for taste, a secure MCP gateway for a trading API, and OCR pipelines for documents | Human-in-the-loop agent design, testing agents end to end, and building safely around real data |
+| 2025 | [CIHI Knee & Hip Wait Times](https://github.com/NG-sama/CIHI_Knee_Hip_wait) | Public health data analysis and deploying a Streamlit app |
+| 2025 | **Private experiments:** LLM classification of personal finance data with embeddings and vector search, plus small automation tools for friends and community events | Embeddings and LLMs on messy real-world data, and shipping tools people actually use |
+| 2024 | **Nucleus Segmentation:** annotates nuclei in H&E-stained histology images with Detectron2 and YOLOv8 | YOLO and image segmentation for ML |
+| 2024 | [Seq2Feature](https://github.com/NG-sama/Seq2Feature) | Web scraping and biotech data engineering |
+| 2024 | [Buildspace Bodhi](https://github.com/NG-sama/Buildspace_Bodhi): an AI content generator from my buildspace days, built with Streamlit, LangChain, GPT-4 and Mistral | RAG and LLM apps, and shipping in public |
+
+---
+
 ## How I work
 
 - **Agents prepare, people approve.** An agent does the legwork, shows its reasoning and says what it could not check. A person approves anything that matters.
