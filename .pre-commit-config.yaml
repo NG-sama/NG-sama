@@ -1,0 +1,20 @@
+# Set up once per clone: uvx pre-commit install
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.24.2
+    hooks:
+      - id: gitleaks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+  - repo: local
+    hooks:
+      - id: no-working-files
+        name: no working files in a public repo
+        language: fail
+        entry: Working files do not belong in this repo.
+        files: (?i)(^|/)(\.claude|\.entire|\.lavish|scratch|tmp|transcripts?)/|(^|/)buildrep\.md$|(^|/)\.env|\.jsonl$
