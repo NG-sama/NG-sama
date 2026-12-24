@@ -1,0 +1,8 @@
+.claude/
+.entire/
+.lavish/
+.worktrees/
+scratch/
+tmp/
+.env*
+.ipynb_checkpoints/
