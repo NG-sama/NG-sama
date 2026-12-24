@@ -7,6 +7,39 @@ I build AI products for places where a wrong answer costs something: finance, he
 
 ---
 
+## What I build
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### Agentic AI systems
+MCP servers, retrieval over structured data, and agents that draft work for a person to review.
+
+**Stack:** Python · TypeScript · MCP · LangChain · SQL
+
+</td>
+<td width="33%" valign="top">
+
+### Agent trust
+Identity for each agent, short-lived access, limits the agent cannot talk its way past, and logs that show who did what.
+
+**Domain:** DPoP · Audit logs · Human approval
+
+</td>
+<td width="33%" valign="top">
+
+### Life sciences × data
+Tools for genomic and public health data, built on a biotech degree, a molecular biology M.Sc. and 14 months in clinical research operations.
+
+**Domain:** Genomics · Clinical ops · HIPAA
+
+</td>
+</tr>
+</table>
+
+---
+
 ## Case studies
 
 ### 1. Who authorized this payment? · [aaif_ap2_demo](https://github.com/NG-sama/aaif_ap2_demo)
