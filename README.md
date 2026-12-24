@@ -1,133 +1,79 @@
-<!-- 
-  Nikhil Gnanavel · GitHub Profile README
-  Render preview: https://github.com/NG-sama
--->
-
----
-
 # Nikhil Gnanavel
 
-**Credit Risk Infrastructure · Agentic AI · Life Sciences**  
-Senior Manager @ RBC · Toronto → North America · IIT Guwahati · UdeM M.Sc.
+**Agentic AI · Agent trust · Regulated environments**  
+Senior Manager @ RBC · Toronto · [ng-sama.github.io](https://ng-sama.github.io/)
 
-I build the infrastructure that gets AI into production inside regulated environments — decision strategy engines, MCP agent frameworks, feature stores for LLM-queryable analytics, and the SDLC guardrails that keep all of it compliant. Not a researcher. Not a consultant. Someone who ships.
-
----
-
-## What I build
-
-<table>
-<tr>
-<td width="33%" valign="top">
-
-### Credit Risk Infrastructure
-Productionalizing strategies & models across retail credit portfolios. Feature harmonisation pipelines that make credit risk signals queryable by conversational AI. Legacy system decommissioning with regulatory artefact management.
-
-**Domain:** Retail credit Strategies & Models · Product Owner · AI-enablement
-
-</td>
-<td width="33%" valign="top">
-
-### Agentic AI Systems
-MCP agents that reduce deployment errors and tighten change management inside Agile delivery cycles at a Big 5 bank. Bioinformatic ML pipelines. RAG systems over structured financial and clinical data.
-
-**Stack:** Python · MCP · LangChain · SQL · PowerBI · Agentforce
-
-</td>
-<td width="33%" valign="top">
-
-### Life Sciences × Data
-IIT Guwahati biotech foundation + M.Sc. in molecular biology and cellular medicine + 14 months in clinical research operations. Published in neuroimmunology. Eyes on AI applications in drug discovery and clinical data infrastructure.
-
-**Domain:** Genomics · Clinical ops · HIPAA · ALCOA
-
-</td>
-</tr>
-</table>
+I build AI products for places where a wrong answer costs something: finance, healthcare, and the tools developers use every day. Models are rarely the hard part. The hard part is deciding what an agent may do alone, proving who authorized it, and putting a person at the points that matter.
 
 ---
 
-## Current stack
+## Case studies
 
-```
-Language      Python · SQL · DAX · VBA
-AI/Agents     MCP · LangChain · LlamaIndex · OpenAI API · Anthropic API
-Data          Snowflake · MySQL · PowerBI · Pandas · NumPy · BioPython  
-Infra         Agile/SAFe · D365 · LIMS · Azure DevOps
-Risk          Decision trees · Scorecards · OSFI E-23 · HIPAA · PHIPA · HL7
-Methods       DMAIC · Lean Six Sigma · Kaizen · A/B testing
-```
+### 1. Who authorized this payment? · [aaif_ap2_demo](https://github.com/NG-sama/aaif_ap2_demo)
+
+**Problem.** Many agents reach their tools with a static API key. Anyone who copies the key can spend with it, and the audit log cannot tell the agent from the thief.
+
+**Approach.** One MCP payments server that runs in two modes, so the difference is visible. The first mode accepts a static key. The second issues short-lived tokens bound to the agent's own key and asks for a fresh signed proof on every request (DPoP, RFC 9449).
+
+**Decisions and trade-offs**
+- Enforcement sits in the web layer, in front of MCP. Both modes share one path, and no tool can skip the check.
+- I wrote the token and proof handling on top of a standard cryptography library instead of using a ready-made JWT package. It is more code, but every step can be read and audited.
+- It is a reference implementation, not a product. The [threat model](https://github.com/NG-sama/aaif_ap2_demo/blob/main/docs/threat-model.md) lists what it leaves out, including client authentication, TLS and separate user and agent keys.
+
+**Evidence.** Five runnable scenarios. The copied static key moves money. The stolen token, the replayed proof and the expired token are all refused. 20 tests cover the tokens and proofs, including a known answer from the RFC.
+
+### 2. Giving agents taste on a budget · [magpie-mcp](https://github.com/NG-sama/magpie-mcp) · [live demo](https://ng-sama.github.io/magpie-mcp/demo/)
+
+**Problem.** Coding agents produce generic interfaces. Loading a whole design system into the context is expensive, and most of it does not apply to the task.
+
+**Approach.** An MCP server that takes a design brief and returns the styles, palettes, components and rules that fit. Agents get short cards first and ask for detail only when they need it. Every answer has a token budget, and every call is logged.
+
+**Decisions and trade-offs**
+- Routing uses fixed rules, not a model. It misses synonyms, but the same brief always gives the same answer, so a test can check it.
+- I improved it by watching real agents fail. One run guessed an import path that did not exist, so search results now show the path. Another wrote API calls from memory, so the server now returns the real type signatures.
+- The failed runs stay in the demo, next to the ones that worked.
+
+**Evidence.** About 744 tokens per brief, against about 10,082 to read the full catalog. The right entry is in the top 3 for all 23 test briefs. These are early numbers: token counts are estimates, and the labels are a draft that needs an independent author. 51 tests, including one that starts the real server.
+
+### 3. From DNA sequence to usable data · [Seq2Feature](https://github.com/NG-sama/Seq2Feature)
+
+**Problem.** Plasmid sequences are long strings of letters. A model needs to know which features they contain.
+
+**Approach.** A Python pipeline that annotates each sequence against public databases (SnapGene, FPbase, Swiss-Prot) and writes one feature table per plasmid. It extends [pLannotate](https://github.com/mmcguffi/pLannotate) from the Barrick Lab and adds batch processing, instead of rebuilding a proven annotator.
+
+### 4. How long is the wait, and where? · [CIHI_Knee_Hip_wait](https://github.com/NG-sama/CIHI_Knee_Hip_wait)
+
+**Problem.** Canada publishes wait times for priority surgeries in large workbooks. It is hard to see how one province compares with another, or whether it is improving.
+
+**Approach.** A Streamlit app that turns the CIHI tables into four views per procedure: share of patients treated within the benchmark, median wait, 90th percentile wait, and volume. The 90th percentile is there on purpose, because a median hides the people who wait longest.
+
+---
+
+## How I work
+
+- **Agents prepare, people approve.** An agent does the legwork, shows its reasoning and says what it could not check. A person approves anything that matters.
+- **Every caller has an identity.** My private tools follow the same rule as the payments demo: each agent gets its own key, short-lived access and a line in the audit log.
+- **Limits live in the system, not the prompt.** If an agent must not do something, it should not have the access to do it.
+- **Set the pass mark first.** Success and failure criteria are fixed before the results come in.
+- **Safe is not enough.** People also have to want to use it. Good defaults and careful details are part of the job.
 
 ---
 
-## Career arc
+## Background
 
-```
-2015 → 2019   B.Tech Biotechnology · IIT Guwahati ·
-              Published: J Immunol 2020 — neuroimmune axis regulation
+| | |
+|---|---|
+| **Now** | Senior Manager, RBC |
+| **Before** | CellCarta Biosciences: Lead Scientist, then Global Operations Analyst · DigitalDx Ventures: Venture Analyst · Independent advisor to biotech teams and startups |
+| **Education** | M.Sc. Molecular Biology, Université de Montréal · B.Tech Biotechnology, IIT Guwahati |
+| **Published** | [Neuroimmune/Hematopoietic Axis Regulation by HMGB1 and Tachykinin Peptides](https://www.jimmunol.org/content/204/4_Supplement/127.5), *Journal of Immunology*, 2020 |
 
-2019 → 2021   M.Sc. Molecular Biology & Cellular Medicine · UdeM / IRCM ·
-              Research: sex-difference in MAFLD-based liver cancer progression
-
-2020 → 2024   CellCarta Biosciences — Lead Scientist → Global Operations Analyst
-              10+ product features · $0.5M value capture · D365 · HIPAA/PHIPA compliance
-
-2023 → 2024   DigitalDx Ventures — Venture Analyst (part-time)
-              Femtech & medical diagnostics · due diligence · deal sourcing
-
-2024 → 2025   Independent — Biotech & Startup Advisor
-              AI governance frameworks · fundraising · go-to-market
-
-2025 → now    RBC — Credit Retail Risk Infrastructure
-              Decision strategy deployment · MCP agents · feature store build · legacy migration
-```
-
----
-## Selected work
-
-What I built, and what each one taught me.
-
-| Year | Project | What it does | What I learned |
-|---|---|---|---|
-| 2026 | [Magpie MCP](https://github.com/NG-sama/magpie-mcp) · [demo](https://ng-sama.github.io/magpie-mcp/demo/) | An MCP server that routes a design brief to the right styles, palettes, rules and skills, with an eval set and recorded agent runs | Agents, MCP and giving agents taste |
-| 2026 | Private experiments | Clinical trial visit scheduling, a sandboxed agent that drafts bug fixes for human review, AI reviewers that judge web pages for taste, a secure MCP gateway for a trading API, and OCR pipelines for documents | Human-in-the-loop agent design, testing agents end to end, and building safely around real data |
-| 2025 | [CIHI Knee & Hip Wait Times](https://github.com/NG-sama/CIHI_Knee_Hip_wait) | Compares Canadian knee and hip surgery wait times with provincial health spending, using CIHI public data and a Streamlit app | Public health data analysis and deploying a Streamlit app |
-| 2025 | Private experiments | LLM classification of personal finance data using embeddings and vector search, plus small automation tools for friends and community events | Embeddings and LLMs on messy real-world data, and shipping tools people actually use |
-| 2024 | Nucleus Segmentation | Annotates nuclei in H&E-stained histology images, using Detectron2 and YOLOv8 | YOLO and image segmentation for ML |
-| 2024 | [Seq2Feature](https://github.com/NG-sama/Seq2Feature/) | Turns genetic sequences into ML-ready features, using Pandas, NumPy and BioPython | Web scraping and biotech data engineering |
-| 2024 | [Buildspace Bodhi](https://github.com/NG-sama/Buildspace_Bodhi) | AI content generator from my buildspace days, built with Streamlit, LangChain, GPT-4 and Mistral | RAG and LLM apps, and shipping in public |
----
-
-## Publication
-
-> **Gnanavel N. et al.** "Neuroimmune/Hematopoietic Axis Regulation by High-Mobility Group Box 1 and Tachykinin Peptides."  
-> *Journal of Immunology*, vol. 204, no. 4, 15 Feb. 2020. [→ Link](https://www.jimmunol.org/content/204/4_Supplement/127.5)
-
-> **Precision and Genomic Medicine** · UCSF · 2020
-
----
-## What I'm building toward
-
-Models are no longer the hard part. The hard part is deciding where an agent should act on its own and where a person has to stay in the loop, then building that into the product so it holds up under real data, real users and real audits.
-
-As agents take on more of the work, people become the bottleneck. I don't think the answer is to take people out. It's to design better decision points: agents prepare, show their reasoning, and say what they couldn't check, and a person approves anything that matters. That's how I build my own tools today, from MCP servers with guardrails and review steps to experiments in giving agents taste.
-
-I care just as much about how a product feels. Safe isn't enough if nobody wants to use it. I love building products with taste, where the defaults are thoughtful, the details are right, and the thing actually changes how someone works. The products I admire most are opinionated and simple, and they still make a real difference for the people who use them. That's the bar I hold my own work to.
-
-**Long-term:** Building safe, human-in-the-loop AI products where the cost of getting it wrong is high, in finance, healthcare and the tools developers use every day. The best ones will feel fast because the agent does the legwork, and trustworthy because a person still makes the call.
+I started in a lab, where a result only counts if someone else can trace how you got it. I hold AI systems to the same standard.
 
 ---
 
 ## Connect
 
-I'm most interested in conversations with people building *safe, human-in-the-loop AI*, *agent tooling with taste*, or *AI products in finance and healthcare*, especially where the hard part is making it useful and trustworthy at the same time. If that's you, I'd like to hear what you're building.
-
-I'm usually deep in a few projects at once, so I can be slow to reply. If you don't hear back right away, I haven't ignored you. A line or two on what you're working on and what you'd like to talk through makes it easier for me to respond properly.
+I like talking with people who build agent trust, human-in-the-loop products, or AI for finance and healthcare. A line or two on what you are working on is the best way to start.
 
 [Website](https://ng-sama.github.io/) · [LinkedIn](https://www.linkedin.com/in/nikhil-gnanavel) · [Substack](https://nikhilgnanavel.substack.com/) · [Medium](https://medium.com/@nikhil_gnanavel) · [X](https://x.com/_the_real_ng_) · [Luma](https://luma.com/user/usr-jOJp8i8NUydAfFB)
-
----
-
-<div align="center">
-<sub>Toronto · Building in public where I can · <code>last updated Dec 2026</code></sub>
-</div>
