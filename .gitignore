@@ -5,4 +5,5 @@
 scratch/
 tmp/
 .env*
+!.env.example
 .ipynb_checkpoints/
