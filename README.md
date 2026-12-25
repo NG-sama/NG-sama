@@ -24,7 +24,7 @@ MCP servers, retrieval over structured data, and agents that draft work for a pe
 ### Agent trust
 Identity for each agent, short-lived access, limits the agent cannot talk its way past, and logs that show who did what.
 
-**Domain:** DPoP · Audit logs · Human approval
+**Domain:** DPoP · Signed spending limits · Audit logs · Human approval
 
 </td>
 <td width="33%" valign="top">
@@ -44,16 +44,20 @@ Tools for genomic and public health data, built on a biotech degree, a molecular
 
 ### 1. Who authorized this payment? · [aaif_ap2_demo](https://github.com/NG-sama/aaif_ap2_demo)
 
-**Problem.** Many agents reach their tools with a static API key. Anyone who copies the key can spend with it, and the audit log cannot tell the agent from the thief.
+**Problem.** Many agents reach their tools with a static API key. Anyone who copies the key can spend with it. Fixing that is only half the answer: an agent with a valid key can still be misled by a web page, and every payment it then makes is correctly signed.
 
-**Approach.** One MCP payments server that runs in two modes, so the difference is visible. The first mode accepts a static key. The second issues short-lived tokens bound to the agent's own key and asks for a fresh signed proof on every request (DPoP, RFC 9449).
+**Approach.** One MCP payments server and its client, built to answer three questions.
+- **Who is calling?** Short-lived tokens are bound to the agent's own key, and every request needs a fresh signed proof (DPoP, RFC 9449). A static-key mode runs next to it, so the difference is visible.
+- **How much may it spend?** A spend guard checks each payment against limits the user signed: which shops, how much, until when. Above a threshold, the payment waits until a person signs that exact cart.
+- **Is it still the same tool?** A drift detector compares each tool with the definition the user signed. If a server changes one later, the agent does not see it until the user signs again.
 
 **Decisions and trade-offs**
-- Enforcement sits in the web layer, in front of MCP. Both modes share one path, and no tool can skip the check.
-- I wrote the token and proof handling on top of a standard cryptography library instead of using a ready-made JWT package. It is more code, but every step can be read and audited.
-- It is a reference implementation, not a product. The [threat model](https://github.com/NG-sama/aaif_ap2_demo/blob/main/docs/threat-model.md) lists what it leaves out, including client authentication, TLS and separate user and agent keys.
+- The limits are checked outside the model, because the model is the part that can be misled. The cost is strict rules that block some payments a person would accept.
+- The signed log line is written before the money moves. A full disk stops payments, and no payment goes through without evidence.
+- The drift detector cannot tell a better sentence from an attack, so harmless edits also wait for the user. It cannot find a tool that was poisoned before the first signature.
+- It is a reference implementation, not a product. The [threat model](https://github.com/NG-sama/aaif_ap2_demo/blob/main/docs/threat-model.md) lists what it leaves out, including client authentication, TLS and protection of the user's key.
 
-**Evidence.** Five runnable scenarios. The copied static key moves money. The stolen token, the replayed proof and the expired token are all refused. 20 tests cover the tokens and proofs, including a known answer from the RFC.
+**Evidence.** Eight runnable scenarios, from a copied key that moves money to a tool that changes after approval. I also ran the guard against more than 50 scripted attacks and as many purchases a user would want. Seven attacks got through, others moved some money within the signed total, and 14 good purchases were blocked. The [results](https://github.com/NG-sama/aaif_ap2_demo/blob/main/evals/results.md) list every miss. I wrote both the guard and the cases, so this is a test of the design and not a benchmark.
 
 ### 2. Giving agents taste on a budget · [magpie-mcp](https://github.com/NG-sama/magpie-mcp) · [live demo](https://ng-sama.github.io/magpie-mcp/demo/)
 
